@@ -1,0 +1,126 @@
+{
+  "metadata": {
+    "protocol_name": "SE4LLM supplementary literature-search workflow",
+    "purpose": "Provide a reproducible coverage-validation search for reviewer response and manuscript revision.",
+    "date_range": {
+      "from": "2018-01-01",
+      "to": "2026-06-30"
+    },
+    "recommended_claim": "Use this as a revision-stage supplementary search unless these exact searches were actually performed before the original submission."
+  },
+  "query_groups": [
+    {
+      "id": "Q0_SE4AI_baseline",
+      "phase": "baseline",
+      "description": "Foundational SE4AI and ML-enabled software engineering literature.",
+      "api_query": "\"software engineering for AI\" OR \"software engineering for artificial intelligence\" OR \"AI software engineering\" OR \"ML-enabled systems\" OR \"machine learning software engineering\"",
+      "manual_query": "(\"software engineering for AI\" OR \"software engineering for artificial intelligence\" OR \"AI software engineering\" OR \"ML-enabled systems\" OR \"machine learning software engineering\")"
+    },
+    {
+      "id": "Q1_SE4LLM_core",
+      "phase": "whole lifecycle",
+      "description": "Core SE4LLM lifecycle and engineering literature.",
+      "api_query": "(\"large language model\" OR \"large language models\" OR LLM OR LLMs OR \"foundation model\" OR \"foundation models\") AND (\"software engineering\" OR \"software lifecycle\" OR \"software development\" OR \"engineering lifecycle\")",
+      "manual_query": "(\"large language model*\" OR LLM* OR \"foundation model*\") AND (\"software engineering\" OR \"software lifecycle\" OR \"software development\" OR \"engineering lifecycle\")"
+    },
+    {
+      "id": "Q2_requirements_engineering",
+      "phase": "requirements engineering",
+      "description": "Requirements engineering, specification, NFRs, and alignment requirements for LLM systems.",
+      "api_query": "(\"large language model\" OR \"large language models\" OR LLM OR LLMs OR \"foundation model\") AND (\"requirements engineering\" OR requirement OR requirements OR specification OR \"non-functional requirement\" OR NFR OR fairness OR interpretability OR alignment)",
+      "manual_query": "(\"large language model*\" OR LLM* OR \"foundation model*\") AND (\"requirements engineering\" OR requirement* OR specification OR \"non-functional requirement*\" OR NFR OR fairness OR interpretability OR alignment)"
+    },
+    {
+      "id": "Q3_dataset_construction",
+      "phase": "dataset construction",
+      "description": "Dataset construction, data quality, DataOps, training data, and poisoning/security issues.",
+      "api_query": "(\"large language model\" OR \"large language models\" OR LLM OR LLMs OR \"foundation model\") AND (dataset OR \"data construction\" OR \"data quality\" OR DataOps OR \"training data\" OR \"data poisoning\" OR \"data curation\")",
+      "manual_query": "(\"large language model*\" OR LLM* OR \"foundation model*\") AND (dataset* OR \"data construction\" OR \"data quality\" OR DataOps OR \"training data\" OR \"data poisoning\" OR \"data curation\")"
+    },
+    {
+      "id": "Q4_development_enhancement",
+      "phase": "development and enhancement",
+      "description": "Pre-training, fine-tuning, PEFT, model development, and training infrastructure.",
+      "api_query": "(\"large language model\" OR \"large language models\" OR LLM OR LLMs OR \"foundation model\") AND (\"pre-training\" OR pretraining OR fine-tuning OR finetuning OR PEFT OR \"model development\" OR \"training infrastructure\")",
+      "manual_query": "(\"large language model*\" OR LLM* OR \"foundation model*\") AND (\"pre-training\" OR pretraining OR fine-tuning OR finetuning OR PEFT OR \"model development\" OR \"training infrastructure\")"
+    },
+    {
+      "id": "Q5_model_integration",
+      "phase": "model integration",
+      "description": "RAG, tools, agents, multimodal systems, multi-model collaboration, and integration protocols.",
+      "api_query": "(\"large language model\" OR \"large language models\" OR LLM OR LLMs OR \"foundation model\") AND (integration OR RAG OR \"retrieval augmented generation\" OR tool OR agent OR \"multi-agent\" OR multimodal OR \"multi-model\" OR MCP OR \"model context protocol\")",
+      "manual_query": "(\"large language model*\" OR LLM* OR \"foundation model*\") AND (integration OR RAG OR \"retrieval augmented generation\" OR tool* OR agent* OR \"multi-agent\" OR multimodal OR \"multi-model\" OR MCP OR \"model context protocol\")"
+    },
+    {
+      "id": "Q6_testing_evaluation",
+      "phase": "testing and evaluation",
+      "description": "Testing, evaluation, benchmarks, hallucination, test oracle, metamorphic testing, and regression testing.",
+      "api_query": "(\"large language model\" OR \"large language models\" OR LLM OR LLMs OR \"foundation model\") AND (testing OR evaluation OR benchmark OR hallucination OR \"test oracle\" OR \"metamorphic testing\" OR \"regression testing\")",
+      "manual_query": "(\"large language model*\" OR LLM* OR \"foundation model*\") AND (testing OR evaluation OR benchmark* OR hallucination OR \"test oracle\" OR \"metamorphic testing\" OR \"regression testing\")"
+    },
+    {
+      "id": "Q7_deployment_operations",
+      "phase": "deployment and operations",
+      "description": "LLMOps, MLOps, deployment, inference serving, edge/cloud deployment, scheduling, and operations.",
+      "api_query": "(\"large language model\" OR \"large language models\" OR LLM OR LLMs OR \"foundation model\") AND (LLMOps OR MLOps OR deployment OR operations OR \"inference serving\" OR edge OR cloud OR scheduling OR orchestration)",
+      "manual_query": "(\"large language model*\" OR LLM* OR \"foundation model*\") AND (LLMOps OR MLOps OR deployment OR operations OR \"inference serving\" OR edge OR cloud OR scheduling OR orchestration)"
+    },
+    {
+      "id": "Q8_maintenance_evolution",
+      "phase": "maintenance and evolution",
+      "description": "Maintenance, evolution, technical debt, drift, monitoring, rollback, and post-deployment updates.",
+      "api_query": "(\"large language model\" OR \"large language models\" OR LLM OR LLMs OR \"foundation model\") AND (maintenance OR evolution OR \"technical debt\" OR drift OR monitoring OR rollback OR \"model update\" OR \"continual learning\")",
+      "manual_query": "(\"large language model*\" OR LLM* OR \"foundation model*\") AND (maintenance OR evolution OR \"technical debt\" OR drift OR monitoring OR rollback OR \"model update\" OR \"continual learning\")"
+    }
+  ],
+  "manual_database_queries": [
+    {
+      "database": "ACM Digital Library",
+      "scope": "Advanced Search, Anywhere or Title/Abstract/Keywords when available",
+      "query_template": "{manual_query}",
+      "filters": "Publication date: 2018-01-01 to 2026-06-30; content type: journal articles and conference proceedings when available."
+    },
+    {
+      "database": "IEEE Xplore",
+      "scope": "Advanced Search, All Metadata",
+      "query_template": "({manual_query})",
+      "filters": "Year: 2018-2026; document type: journals and conferences."
+    },
+    {
+      "database": "Scopus",
+      "scope": "TITLE-ABS-KEY",
+      "query_template": "TITLE-ABS-KEY({manual_query}) AND PUBYEAR > 2017 AND PUBYEAR < 2027",
+      "filters": "Subject areas: Computer Science and Engineering, if a narrower search is needed."
+    },
+    {
+      "database": "Web of Science",
+      "scope": "Topic Search",
+      "query_template": "TS=({manual_query}) AND PY=(2018-2026)",
+      "filters": "Document types: Article, Proceedings Paper, Review."
+    },
+    {
+      "database": "Google Scholar",
+      "scope": "Search box",
+      "query_template": "{manual_query}",
+      "filters": "Custom range: 2018-2026. Google Scholar is not used by the script because stable automated retrieval is not supported."
+    }
+  ],
+  "inclusion_criteria": [
+    "The paper studies LLMs, foundation models, LLM-based systems, or SE4AI/ML-enabled systems that provide transferable SE foundations.",
+    "The paper discusses at least one SE lifecycle concern: requirements, datasets, development, model/system integration, testing, deployment, operations, maintenance, evolution, security, governance, or technical debt.",
+    "The paper provides conceptual, empirical, methodological, tooling, benchmark, or system evidence relevant to SE4LLM."
+  ],
+  "exclusion_criteria": [
+    "The paper only uses LLMs as an application example without discussing engineering implications.",
+    "The paper is unrelated to software engineering, lifecycle management, or operational concerns.",
+    "The record is a duplicate, inaccessible preprint mirror, non-scholarly webpage, or a short announcement without technical content."
+  ],
+  "coding_dimensions": [
+    "lifecycle_phase",
+    "artifact_or_process",
+    "SE_challenge",
+    "evidence_type",
+    "claimed_solution_or_method",
+    "limitation_or_gap"
+  ]
+}
